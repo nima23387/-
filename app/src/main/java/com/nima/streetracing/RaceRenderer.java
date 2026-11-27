@@ -24,7 +24,26 @@ public class RaceRenderer implements GLSurfaceView.Renderer {
         program=link(VS,FS);pos=GLES20.glGetAttribLocation(program,"aPosition");color=GLES20.glGetUniformLocation(program,"uColor");mvp=GLES20.glGetUniformLocation(program,"uMVP");
         last=System.nanoTime();
     }
-    public void onSurfaceChanged(GL10 gl,int w,int h){GLES20.glViewport(0,0,w,h);Matrix.perspectiveM(projection,0,62f,(float)w/(float)Math.max(1,h),0.1f,140f);}
+    public void onSurfaceChanged(GL10 gl,int w,int h){
+    GLES20.glViewport(0,0,w,h);
+
+    float fov = 62f;
+    float aspect = (float)w / (float)Math.max(1,h);
+    float near = 0.1f;
+    float far = 140f;
+
+    float f = (float)(1.0 / Math.tan(Math.toRadians(fov) / 2.0));
+
+    for(int i = 0; i < 16; i++){
+        projection[i] = 0f;
+    }
+
+    projection[0] = f / aspect;
+    projection[5] = f;
+    projection[10] = (far + near) / (near - far);
+    projection[11] = -1f;
+    projection[14] = (2f * far * near) / (near - far);
+}
     public void onDrawFrame(GL10 gl){
         long now=System.nanoTime();float dt=Math.min(.05f,(now-last)/1000000000f);last=now;
         physics.update(dt,controls,selected);roadScroll+=physics.speed*dt*.055f;if(roadScroll>4)roadScroll-=4;
