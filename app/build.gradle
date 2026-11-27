@@ -1,7 +1,12 @@
-plugins { id 'com.android.application' }
+
+plugins {
+    id 'com.android.application'
+}
+
 android {
     namespace 'com.nima.streetracing'
     compileSdk 28
+
     defaultConfig {
         applicationId 'com.nima.streetracing'
         minSdk 10
@@ -9,8 +14,9 @@ android {
         versionCode 1
         versionName '0.1.0'
     }
+
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION-1_7
-        targetCompatibility JavaVersion.VERSION-1_7
+        sourceCompatibility 1.7
+        targetCompatibility 1.7
     }
 }
